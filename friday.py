@@ -41,12 +41,19 @@ while True:
         print("FRIDAY: Shutting down. Keep up the momentum on ARKA, sir.")
         break
         
-    # 2. Check for the Git trigger
-    elif "push my code" in user_input.lower() or "commit my changes" in user_input.lower():
-        print("FRIDAY: On it. Analyzing your latest ARKA updates...")
-        result = execute_git_workflow()
+    # --- NEW MULTI-REPO GIT TRIGGER ---
+    elif "push arka" in user_input.lower():
+        print("FRIDAY: On it. Accessing the ARKA infrastructure repository...")
+        result = execute_git_workflow("arka", friday_brain) 
         print(f"FRIDAY: {result}")
-        continue # Skips the rest of the loop so it doesn't try to chat
+        continue 
+        
+    elif "push friday" in user_input.lower() or "update your code" in user_input.lower():
+        print("FRIDAY: Understood. Updating my own core protocols...")
+        result = execute_git_workflow("friday", friday_brain)
+        print(f"FRIDAY: {result}")
+        continue 
+    # ----------------------------------
         
     # 3. Standard Chat fallback
     else:
